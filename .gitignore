@@ -7,6 +7,8 @@ build
 coverage
 npm-debug.log*
 *.log
+render-body.json
+render-openapi.json
 backend/node_modules
 frontend/node_modules
 backend/uploads/*

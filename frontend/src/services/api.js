@@ -1,7 +1,8 @@
 import axios from "axios";
+import { mockPortfolio } from "../utils/mockPortfolio.js";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL || "/api",
 });
 
 export const setAuthToken = (token) => {
@@ -9,7 +10,13 @@ export const setAuthToken = (token) => {
   else delete api.defaults.headers.common.Authorization;
 };
 
-export const fetchPortfolio = async () => (await api.get("/public/portfolio")).data.data;
+export const fetchPortfolio = async () => {
+  try {
+    return (await api.get("/public/portfolio")).data.data;
+  } catch (_error) {
+    return mockPortfolio;
+  }
+};
 export const sendContactMessage = async (payload) => (await api.post("/contact", payload)).data;
 export const loginAdmin = async (credentials) => (await api.post("/auth/login", credentials)).data;
 export const fetchDashboard = async () => (await api.get("/admin/dashboard")).data.data;
