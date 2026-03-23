@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-slate-950 font-body text-slate-100 antialiased;
+  background-image: radial-gradient(circle at top, rgba(34, 211, 238, 0.18), transparent 30%), radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.14), transparent 18%), linear-gradient(180deg, #04111f 0%, #081426 40%, #04111f 100%);
+}
+body.light {
+  @apply bg-slate-50 text-slate-900;
+  background-image: radial-gradient(circle at top, rgba(34, 211, 238, 0.12), transparent 24%), radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.12), transparent 18%), linear-gradient(180deg, #f8fafc 0%, #ecfeff 35%, #f8fafc 100%);
+}
+body.light h1,
+body.light h2,
+body.light h3,
+body.light h4,
+body.light .font-display { color: #0f172a !important; }
+body.light p,
+body.light li,
+body.light label,
+body.light input,
+body.light textarea { color: #334155 !important; }
+body.light input,
+body.light textarea { background: rgba(255,255,255,0.82) !important; border-color: rgba(148,163,184,0.35) !important; }
+body.light a:not(.text-cyan-300):not([class*='bg-gradient-to-r']),
+body.light button:not([class*='bg-gradient-to-r']) { color: #0f172a; }
+body.light .text-slate-400,
+body.light .text-slate-300,
+body.light .text-white { color: #334155 !important; }
+body.light .bg-slate-900\/60,
+body.light .bg-slate-950\/60,
+body.light .bg-slate-950\/50,
+body.light .bg-slate-950\/70,
+body.light .bg-\[\#07101f\]\/70,
+body.light .bg-\[\#07101f\]\/80 { background-color: rgba(255,255,255,0.82) !important; }
+::selection { background: rgba(34, 211, 238, 0.35); }
+.section-shell { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+.glass-panel { @apply border border-white/10 bg-white/5 backdrop-blur-xl shadow-panel; }
+body.light .glass-panel { @apply border-slate-200/70 bg-white/70; }
+.grid-bg {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+body.light .grid-bg {
+  background-image: linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }

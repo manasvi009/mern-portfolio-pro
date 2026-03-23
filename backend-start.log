@@ -1,0 +1,6 @@
+
+> mern-portfolio-backend@1.0.0 start
+> node server.js
+
+Running backend in mock-data mode
+Backend running on http://localhost:5000
