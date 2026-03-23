@@ -3,6 +3,7 @@ import { mockPortfolio } from "../utils/mockPortfolio.js";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api",
+  timeout: 6000,
 });
 
 export const setAuthToken = (token) => {
@@ -12,7 +13,22 @@ export const setAuthToken = (token) => {
 
 export const fetchPortfolio = async () => {
   try {
-    return (await api.get("/public/portfolio")).data.data;
+    const response = await api.get("/public/portfolio");
+    const payload = response?.data?.data;
+
+    // Vercel SPA rewrites can return index.html with a 200 for /api routes.
+    // Fall back to embedded portfolio data unless the response shape is valid.
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      !payload.profile ||
+      !Array.isArray(payload.projects) ||
+      !Array.isArray(payload.skills)
+    ) {
+      return mockPortfolio;
+    }
+
+    return payload;
   } catch (_error) {
     return mockPortfolio;
   }

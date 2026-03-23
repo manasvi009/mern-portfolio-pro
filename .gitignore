@@ -11,6 +11,7 @@ render-body.json
 render-openapi.json
 backend/node_modules
 frontend/node_modules
+frontend/.vercel
 backend/uploads/*
 !backend/uploads/projects/
 !backend/uploads/certificates/
